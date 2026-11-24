@@ -21,21 +21,21 @@ The settings match ISOC (Islamic Society of Orange County, Garden Grove, CA), ta
 | Location | the masjid's coordinates |
 | Rounding | seconds dropped, except **Maghrib rounds up**, so it is never shown early |
 
-On every day of 2026 from Feb 2 to Dec 31, the result is within 1 minute of ISOC's published timetable. Change `ISOC_LAT/ISOC_LNG` and `ADJUST_MIN` in `skyclock.py` for your own masjid.
+On every day of 2026 from Feb 2 to Dec 31, the result is within 1 minute of ISOC's published timetable. Change `isocLat/isocLng` and `adjustMin` in `sun.go` for your own masjid.
 
 The sun and moon math is self-contained (no API calls). It follows the PrayTimes.org formulation, with Asr's shadow length as in adhan.js and the moon phase from Meeus, *Astronomical Algorithms* ch. 48. Checked against `ephem` through 2026, the moon phase was within 0.24% of the disc.
 
 ## Run the server
 
 ```bash
-pip install -r requirements.txt
-python3 skyclock.py render out.png [--at 2026-10-13T18:05]   # one image
-python3 skyclock.py serve 8790 127.0.0.1                     # GET / , /sky.png , /healthz
+go build -o skyclock .
+./skyclock render out.png [--at 2026-10-13T18:05]   # one image
+./skyclock serve 8790 127.0.0.1                     # GET / , /sky.png , /healthz
 ```
 
-It uses the macOS system fonts Avenir Next and Baghdad (for the Arabic). On another OS, point `font()` and `ARABIC` at fonts you have.
+It uses the macOS system fonts Avenir Next and Baghdad (for the Arabic). On another OS, point `avenirPath` and `arabicPath` in `render.go` at fonts you have. It was Python until 2026-11-24; the old script is in `_archive/python-archive-2026-11-24/skyclock.tar.gz`.
 
-`/sky.png` renders a fresh 800x480 PNG on every request, in about 50 ms. `/` is a page that reloads it every 30 s.
+`/sky.png` renders a fresh 800x480 PNG on every request, in about 100 ms. `/` is a page that reloads it every 30 s.
 
 ## The panel
 

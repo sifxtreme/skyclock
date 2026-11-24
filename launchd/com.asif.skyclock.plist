@@ -3,8 +3,7 @@
 <plist version="1.0"><dict>
   <key>Label</key><string>com.asif.skyclock</string>
   <key>ProgramArguments</key><array>
-    <string>/Users/asifahmed/.local/share/skyclock/venv/bin/python</string>
-    <string>/Users/asifahmed/code/experiments/skyclock/skyclock.py</string>
+    <string>/Users/asifahmed/.local/share/skyclock/skyclock</string>
     <string>serve</string><string>8790</string><string>127.0.0.1</string>
   </array>
   <key>RunAtLoad</key><true/>
