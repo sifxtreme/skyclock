@@ -35,7 +35,7 @@ go build -o skyclock .
 
 It uses the macOS system fonts Avenir Next and Baghdad (for the Arabic). On another OS, point `avenirPath` and `arabicPath` in `render.go` at fonts you have. It was Python until 2026-11-24; the old script is in `_archive/python-archive-2026-11-24/skyclock.tar.gz`.
 
-`/sky.png` renders a fresh 800x480 PNG on every request, in about 100 ms. `/` is a page that reloads it every 30 s.
+`/sky.png` renders a fresh 800x480 PNG on every request, in about 200 ms on the box. `/` is a page that reloads it every 30 s.
 
 ## The panel
 
