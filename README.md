@@ -43,7 +43,7 @@ It uses the macOS system fonts Avenir Next and Baghdad (for the Arabic). On anot
 
 ## How pray.sifxtreme.com runs
 
-The server runs on a Mac at home as a launchd service (`launchd/com.asif.skyclock.plist`), exposed through a Cloudflare Tunnel (`launchd/com.asif.pray-tunnel.plist`). The plists are examples; adjust paths, user and tunnel ID for yours.
+The server runs on a Mac at home (the Studio since 2026-12-12) as a launchd service (`launchd/com.asif.skyclock.plist`), exposed through a Cloudflare Tunnel (`launchd/com.asif.pray-tunnel.plist`, token-file mode: the ingress lives in Cloudflare, pray.sifxtreme.com to 127.0.0.1:8790; restart the connector after switching a tunnel from local to remote config). The plists are examples; adjust paths, user and tunnel token for yours.
 
 ## License
 
